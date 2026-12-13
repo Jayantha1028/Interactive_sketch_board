@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "outDir": ".tmp-test",
+    "rootDir": "src"
+  },
+  "include": [
+    "src/engine/**/*.ts",
+    "src/data/**/*.ts",
+    "src/services/cryptoEngine.ts",
+    "src/services/provenanceService.ts",
+    "src/services/vaultStorage.ts",
+    "src/services/__tests__/**/*.ts",
+    "src/constants/**/*.ts",
+    "src/types/**/*.ts"
+  ]
+}

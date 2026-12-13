@@ -1,93 +1,102 @@
-# 🖍️ Magic Slate: Write & Read Pad
+# SketchSheet Pro
 
-[![React Native](https://img.shields.io/badge/React%20Native-0.88.1-61DAFB?logo=react&logoColor=white)](https://reactnative.dev/)
-[![Expo SDK](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)](https://expo.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**Private, local-first vector-stroke drawing studio for professional artists** — designed for canvas-like fluency, effortless non-destructive corrections, and strict Intellectual Property (IP) protection without cloud uploads or AI telemetry.
 
-**Magic Slate** is a digital chalkboard and early-learning slate for kids. Just like a real slate, children can write or sketch any character, number, word, or doodle with chalk. With a tap on **"Read Slate" (🔊)**, the slate **reads out the inputted content directly** in a warm, natural human voice—without long lectures or complicated paragraphs!
+Built with **Expo (SDK 58)**, **React Native**, **Expo Router**, **React Native SVG**, and **WebCrypto / Expo Crypto**.
 
 ---
 
-## 🌟 How the Slate Works
+## 🔒 IP Protection & Zero-Cloud Architecture
 
-```mermaid
-flowchart LR
-    A["🖍️ Child Writes on Slate\n(e.g., 'A', 'J', '5', 'Cat')"] --> B["🔊 Tap 'Read Slate'"]
-    B --> C["🧠 Dual Recognition Engine\n(Geometric OCR + Gemini Vision)"]
-    C --> D["🗣️ Reads Aloud Directly:\n'A!' or 'J!' or 'Cat!'"]
-    C --> E["🏷️ Slate Badge:\nShows [ 🅰️ A ] or [ 🧃 J ]"]
-```
-
-1. **Write on the Slate**: Use finger or stylus with chalk colors (White, Lemon Yellow, Cyan, Pink, Mint Green, Orange) or the Sponge eraser.
-2. **Tap "Read Slate" (🔊)**:
-   - Identifies the handwriting or drawing.
-3. **The Slate Reads the Inputted Content**:
-   - Write **A** $\rightarrow$ Slate directly reads: **"A!"**
-   - Write **J** $\rightarrow$ Slate directly reads: **"J!"**
-   - Write **5** $\rightarrow$ Slate directly reads: **"5!"** (or *"Five"*)
-   - Draw **Cat** $\rightarrow$ Slate directly reads: **"Cat!"**
-   - Draw **Sun** $\rightarrow$ Slate directly reads: **"Sun!"**
-4. **Reading Modes**:
-   - **🎯 Direct Reading (Default)**: Speaks just the content directly (*"A"*, *"J"*, *"Cat"*, *"7"*).
-   - **🔤 Phonics Reading**: Speaks the content plus phonics sound (*"A! A says /æ/ as in Apple"*, *"J! J says /dʒ/ as in Juice"*).
+- **100% Air-Gapped Execution**: Zero external network requests, zero AI APIs, zero analytics or cloud sync. Every brush stroke, reference overlay, vault entry, and export stays strictly on your device.
+- **AES-256-GCM Encrypted Local Vault + Auto-Lock**: Optional passphrase lock derives a 256-bit key locally via PBKDF2-SHA256 (`50,000` iterations + random 128-bit salt) and encrypts artworks and previews at rest, with configurable inactivity auto-lock (`Off`, `5m`, `15m`, `30m`) and instant lock (`Cmd/Ctrl+Shift+L`).
+- **SHA-256 Proof-of-Creation Ledger**: Deterministic canonical geometry hashing builds an immutable local hash chain (`genesisHash` → checkpoint chain) exportable as a `.provenance.json` certificate and verifiable offline.
+- **Anti-Scraper & Clean Local Exports**:
+  - **Clean PNG (`1x`/`2x`/`3x`)**: Optional transparent background, stripped EXIF/metadata, optional **Anti-Scraper Pixel Micro-Shield** (deterministic seeded RGB micro-perturbation), and optional **Client-Proof Diagonal Watermark**.
+  - **Vector SVG**: Layer-grouped W3C SVG (metadata stripped by default).
+  - **Encrypted `.sketchvault`**: Passphrase-protected standalone project archives.
 
 ---
 
-## 🎨 Slate UI & Chalk Controls
+## ✏️ Canvas & "Easily Correctable" Studio Tools
 
-- **Deep Slate Chalkboard**: Authentic dark chalkboard canvas (`#0F172A`) with subtle alignment dot grid.
-- **Chalk Colors**:
-  - ⚪ White Chalk (`#FFFFFF`)
-  - 🟡 Lemon Yellow Chalk (`#FDE047`)
-  - 🔵 Cyan Chalk (`#38BDF8`)
-  - 🌸 Pink Chalk (`#F472B6`)
-  - 🟢 Mint Green Chalk (`#4ADE80`)
-  - 🟠 Orange Chalk (`#FB923C`)
-  - 🧽 Sponge Eraser (`#1E293B`)
-- **Chalk Sizes**: Thin (10px), Medium (18px), Chunky (28px).
-- **Wipe Slate (🧹)**: Clean slate with realistic whoosh sound.
-- **Undo (↩️)**: Instantly undo the last chalk stroke.
-- **Slate Readout**: Clean badge showing `[ 🅰️ A ]` or `[ 🧃 J ]` with immediate audio replay button.
-
----
-
-## 🔊 Audio & Speech Design
-
-- **Natural Human Voice**: Anchored strictly to `pitch = 1.0` to eliminate metallic/robotic phase distortion.
-- **Instant Browser Audio Unlocking**: The audio engine is automatically resumed on user touch (`resumeAudioContext()`), bypassing browser autoplay restrictions.
-- **Chromium GC Protection**: Pinned utterances to `window.__speechUtterance` to prevent Chrome prematurely killing voice playback.
-- **Organic Marimba Chimes**: Synthesizes soft wooden marimba chords and kalimba sparkles via `BiquadFilterNode` low-pass filtering (750 Hz–1200 Hz).
+- **Expressive & Technical Brushes**:
+  - **Brush**: Variable-width calligraphy/ink outline supporting hardware stylus pressure (`pointerType === 'pen'`) or velocity modulation + toggleable end tapering.
+  - **Pen / Graphite Pencil / Marker**: Smooth Bezier paths with dual-pass textured graphite **Pencil**, configurable **StreamLine Smoothing** (`0–100%`), live brush diameter reticle, and **Auto-Snap Shapes**.
+  - **Shape & Bucket Fill (`L` / `G`)**: Line, Rectangle, and Ellipse primitives (`Shift` constrains; toggle `Fill`) plus **Vector Bucket Fill** for any closed shape or loop.
+- **Precision Correction Suite**:
+  - **Split-Segment Vector Eraser**: Slices away only the touched portion of any vector stroke while preserving the remaining segments as fully editable vectors (or toggle **Whole Stroke**).
+  - **Box & Freehand Lasso Selection (`V`)**: Tap strokes, drag a selection box, or circle clusters with **Lasso** to **Move**, **Scale**, **Rotate**, **Flip H/V**, **Recolor**, **Fill/Unfill**, **Resize Width**, **Duplicate**, **Close Loops**, or **Move Layers**.
+  - **One-Tap Geometry Cleanup**: Floating Selection Bar with **Smooth**, **Straighten**, and **Snap Shape**.
+  - **Node Warp Editing (`A`)**: Select any stroke and drag spline anchor handles with configurable influence radius (**Pinpoint** / **Balanced** / **Wide**) to bend curves without redrawing.
+  - **Labeled History Timeline & Touch Gestures**: Up to 120 labeled Undo/Redo steps (`Cmd/Ctrl+Z`, `Cmd/Ctrl+Shift+Z`, `2-Finger Tap` Undo, `3-Finger Tap` Redo) with 1-tap rollback to any edit step.
+- **Artist Ergonomics, Templates & Copy/Paste**:
+  - **8 Parametric Drawing Templates**: `1-Point Perspective`, `2-Point Architecture`, `Loomis Head Guide`, `Figure 8-Head Pose`, `Storyboard 6-Panel`, `Comic Page Layout`, `Mobile UI Wireframe`, and `Isometric 30° Cube` — insertable as a locked trace guide layer, editable vector strokes, or a fresh starter sheet.
+  - **Copy, Cut & Paste Options**: `Copy` (`Cmd/Ctrl+C`), `Cut` (`Cmd/Ctrl+X`), `Paste` (`Cmd/Ctrl+V` + 1-tap `Paste (N)` chip in Quick HUD), `Paste in Place` (`Cmd/Ctrl+Shift+V`), and `Duplicate` (`Cmd/Ctrl+D`) across layers and projects.
+  - **Quick Studio HUD**: Fast steppers for active tool size/opacity, tool sub-modes, **Flip View** (horizontal mirror check without mutating strokes), `Fit`, and `History`.
+  - **Local Reference Image Overlay**: Load any local photo as a tracing/reference overlay (`Guides` panel) with opacity & flip controls — strictly never included in exports.
+  - **Surfaces, Grids & Symmetry**: Obsidian Studio, Archival Bristol, Warm Cotton, and Draft Blueprint; Dot, Square, Draft, and Rule-of-Thirds grids; Snap-to-Grid; and live **Vertical / Horizontal / 4-Way Symmetry Mirrors**.
 
 ---
 
-## 🧠 Recognition Engine
-
-- **High-Accuracy $P Point-Cloud Matcher (Offline)**:
-  - Replaces fragile if-else geometric chains with the mathematical **$P Point-Cloud Recognizer** (Wobbrock, Vatavu & Anthony).
-  - **Stroke-Order Invariant**: Whether 'A' is drawn in 1, 2, or 3 strokes, or whether legs or crossbars are drawn first, the spatial point cloud matches template **'A'**.
-  - **Stroke-Direction & Count Invariant**: Resamples strokes to 32 equidistant points, scales to $[0, 1] \times [0, 1]$ preserving aspect ratio, and symmetrically computes the Hausdorff distance against canonical letter and doodle templates.
-  - **"Did You Mean?" Alternative Chips**: Displays the top 3 alternative candidate matches right below the readout badge, allowing children to tap any alternative for instant 1-touch correction.
-  - Full template coverage: **A–Z**, **0–9**, and classic doodles (Cat, Dog, Sun, Star, Tree, House, Car, Heart).
-- **Multimodal AI Vision (Google Gemini 2.5 Flash)**:
-  - Supports open-vocabulary handwriting and complex sketch recognition when a free Gemini API key is configured.
-
----
-
-## 🚀 Running the App
+## 🚀 Commands
 
 ```bash
-# Web browser (iPad / Tablet / Desktop)
+# Start Expo dev server (Web / iOS / Android)
+npm start
 npm run web
-
-# iOS Simulator / Device
 npm run ios
-
-# Android Emulator / Device
 npm run android
+
+# Verify TypeScript, ESLint, and unit tests
+npm run typecheck
+npm run lint
+npm test
 ```
 
----
+## 📁 Project Structure
+
+```text
+src/
+├── app/
+│   ├── _layout.tsx        # Root Expo Router stack & StudioProvider
+│   ├── index.tsx          # Main drawing studio workspace & shortcuts
+│   ├── vault.tsx          # Local AES-256-GCM project vault, auto-lock & presets
+│   └── provenance.tsx     # IP proof-of-creation ledger, verifier & shielded exports
+├── components/
+│   ├── StudioCanvas.tsx   # Interactive multi-layer vector canvas, lasso & transform handles
+│   ├── QuickStudioHud.tsx # Contextual tool sub-bar, Flip View, Fit & History button
+│   ├── HistoryPopover.tsx # Labeled edit history timeline with 1-tap rollback
+│   ├── TemplatesModal.tsx # Parametric drawing templates picker & previews
+│   ├── ShortcutsModal.tsx # Keyboard shortcuts & touch gestures guide
+│   ├── TopBar.tsx         # Responsive header, Undo/Redo, zoom & route actions
+│   ├── ToolRail.tsx       # Drawing, Fill & correction tool rail
+│   ├── ToolPropertiesPanel.tsx
+│   ├── SelectionBar.tsx   # Contextual floating correction bar
+│   ├── LayersPanel.tsx
+│   ├── HsvColorPicker.tsx
+│   ├── StudioSlider.tsx
+│   └── VaultLockGate.tsx
+├── constants/
+│   └── studioTheme.ts
+├── context/
+│   └── StudioContext.tsx
+├── data/
+│   └── artistTemplates.ts # 8 parametric local vector artist templates
+├── engine/
+│   ├── geometry.ts        # Smoothing, shape snap, lasso, node warp, hit-testing & stroke splitting
+│   ├── brushPath.ts       # Variable-width brush outlines, graphite pencil & fill render data
+│   ├── antiScrape.ts      # Deterministic RGB micro-perturbation export shield
+│   ├── colorUtils.ts
+│   └── svgExport.ts
+├── services/
+│   ├── cryptoEngine.ts    # AES-256-GCM, PBKDF2-SHA256 & SHA-256 (WebCrypto/ExpoCrypto + fallback)
+│   ├── provenanceService.ts
+│   ├── vaultStorage.ts
+│   └── exportService.ts
+└── types/
+    └── studio.ts
+```
 
 ## 📄 License
 
